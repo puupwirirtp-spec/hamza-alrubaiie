@@ -165,11 +165,11 @@ if __name__=="__main__":
     # cover: hook scene with big title
     cov=scene_frame(0,2.6,2.6)
     d=ImageDraw.Draw(cov)
-    cov2=cov.copy(); panel=Image.new("RGBA",(W-180,430),(6,38,92,225)); cov2.alpha_composite(panel,(90,1060))
+    cov2=cov.copy(); panel=Image.new("RGBA",(W-180,430),(6,38,92,255)); cov2.alpha_composite(panel,(90,1060))
     d=ImageDraw.Draw(cov2); d.rectangle([90,1060,W-90,1490],outline=WHITE+(255,),width=5)
     paste(cov2,T("أخطاء التمديدات",96,WHITE),W/2,1180)
     paste(cov2,T("قبل الإغلاق",110,CYAN),W/2,1320)
-    paste(cov2,T("فحص الضغط • الميول • التصوير",44,WHITE,FM),W/2,1435)
+    paste(cov2,T("فحص الضغط والميول والتصوير",46,WHITE,FM),W/2,1435)
     cov2.convert("RGB").save(os.path.expanduser("~/workspace/your_files/reno-series/motion-new-style-cover.jpg"),quality=92)
     # music/sfx synth (low pad + whoosh/click/chime per guide levels)
     sr=48000; n=int(total*sr); samples=[0.0]*n
