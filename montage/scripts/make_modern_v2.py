@@ -132,14 +132,14 @@ def logo(img):
 
 # idx(-1 split before/after), panx, pany, cxfrac, label, lines(text,size,color,offset)
 SCENES = [
- (-1, 0, 0, .5, "BEFORE / AFTER", [("ما كبّرنا الحمام...", 78, IVORY, 0), ("بس بدّلنا كل شي", 84, GOLD_L, 1.39), ("جوّه الحيطان!", 96, GOLD_L, 2.62)]),
+ (-1, 0, 0, .5, "BEFORE / AFTER", [("ما كبّرنا الحمام", 78, IVORY, 0), ("بس بدّلنا كل شي", 84, GOLD_L, 1.39), ("جوّه الحيطان!", 96, GOLD_L, 2.62)]),
  (0, -1, 0, .5, "THE OLD BATHROOM", [("جان تعبان", 92, IVORY, 0), ("رطوبة وبواري قديمة", 72, IVORY, 0.91), ("وتشطيب يضيّق الخاطر", 72, GOLD_L, 2.75)]),
  (1, 1, -1, .5, "DEMOLITION", [("أول شي كسّرنا", 88, GOLD_L, 0), ("وطلّعنا القديم كله", 76, IVORY, 1.05), ("حتى نشوف المشكلة على حقيقتها", 58, IVORY, 2.09)]),
  (2, -1, 0, .5, "NEW PLUMBING", [("أسّسنا الماي والمجاري", 76, IVORY, 0.4), ("من جديد", 92, GOLD_L, 1.76), ("وكل بوري بمكانه الصح", 72, IVORY, 2.19)]),
  (3, 1, 0, .5, "WATERPROOFING TEST", [("عزلنا الأرضية والزوايا", 74, IVORY, 0), ("داير مداير البواري", 76, GOLD_L, 1.70), ("وفحصنا العزل بالماي قبل التبليط", 56, IVORY, 2.74)]),
  (4, 1, 0, .62, "PORCELAIN & FINISHING", [("يلا إجا البورسلان الكبير", 70, GOLD_L, 0), ("وخلاطات الدفن وقاطع الجام", 64, IVORY, 1.57), ("والمرحاض المعلّق", 80, IVORY, 3.62)]),
- (5, -1, 0, .46, "THE RESULT", [("وهسه شوفوا النتيجة", 80, GOLD_L, 0), ("نفس الحمام...", 84, IVORY, 1.28), ("واسع ونظيف ويفتح النفس", 68, IVORY, 2.75)]),
- (5, 1, 0, .54, "HAMZA ALRUBAIIE", [("بغداد  •  كربلاء  •  الناصرية", 66, IVORY, 2.32), ("واتساب 07772373665", 72, GOLD_L, 4.20), ("ارسل لي صور حمامك وقياسه", 64, IVORY, 9.59), ("وخلّي الباقي علينا", 78, GOLD_L, 11.39)]),
+ (5, -1, 0, .46, "THE RESULT", [("وهسه شوفوا النتيجة", 80, GOLD_L, 0), ("نفس الحمام", 84, IVORY, 1.28), ("واسع ونظيف ويفتح النفس", 68, IVORY, 2.75)]),
+ (5, 1, 0, .54, "HAMZA ALRUBAIIE", [("بغداد، كربلاء، الناصرية", 66, IVORY, 2.32), ("واتساب 07772373665", 72, GOLD_L, 4.20), ("ارسل لي صور حمامك وقياسه", 64, IVORY, 9.59), ("وخلّي الباقي علينا", 78, GOLD_L, 11.39)]),
 ]
 
 def kinetic(img, text, size, color, cy, t, start):
@@ -236,14 +236,14 @@ def frame(gt):
 if __name__ == "__main__":
     # cover: result scene with big deco title
     cov = scene_frame(6, 3.4, 28.4)
-    panel = Image.new("RGBA", (W - 150, 380), BLACK + (255,))
+    panel = Image.new("RGBA", (W - 150, 410), BLACK + (255,))
     cov.alpha_composite(panel, (75, 1160))
     d = ImageDraw.Draw(cov)
-    d.rectangle([75, 1160, W - 75, 1540], outline=GOLD + (255,), width=4)
-    d.rectangle([91, 1176, W - 91, 1524], outline=GOLD_D + (255,), width=2)
+    d.rectangle([75, 1160, W - 75, 1570], outline=GOLD + (255,), width=4)
+    d.rectangle([91, 1176, W - 91, 1554], outline=GOLD_D + (255,), width=2)
     paste(cov, T("من حمام تعبان", 84, IVORY), W / 2, 1270)
     paste(cov, T("إلى مودرن", 116, GOLD_L), W / 2, 1400)
-    paste(cov, T("نفس المساحة... شغل ثاني", 46, IVORY, FM), W / 2, 1492)
+    paste(cov, T("نفس المساحة، شغل ثاني", 46, IVORY, FM), W / 2, 1506)
     cov.convert("RGB").save(COVER, quality=92)
     print("cover", COVER)
 
