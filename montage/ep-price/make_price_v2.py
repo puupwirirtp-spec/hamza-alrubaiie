@@ -2,7 +2,7 @@
 lemo-opuscar (lemomo-ai/lemo-opuscar): cream ground, primary red/blue/yellow
 geometry, black bars, circle/triangle/square motifs, offset photo window.
 1080x1920 30fps. Free alternative voice (system TTS, deep warm male),
-timings from faster-whisper transcript of voice-v2.mp3."""
+timings from faster-whisper transcript of voice-v2-deep.mp3."""
 import subprocess, os, math, random, wave, struct
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,8 +22,8 @@ F=["media-generation-brand-new-unique-vertical-9-16-0-c29d035a-a9bb-426e-9779-7d
    "media-generation-photorealistic-vertical-9-16-c-0-7d563088-3efa-4280-bfaa-86001f250b84.webp", # tiling work
    "media-generation-photorealistic-vertical-9-16-s-0-7e76f84e-f2b8-4c3c-9073-95a7384a1623.webp"] # split before/after
 imgs=[Image.open(os.path.join(A,f)).convert("RGB") for f in F]
-starts=[0,6.26,11.10,16.72,23.10,26.84,31.86]
-end=42.00
+starts=[0,6.48,11.44,17.04,23.28,27.12,32.00]
+end=42.20
 segs=[starts[i+1]-starts[i] for i in range(len(starts)-1)]+[end-starts[-1]]
 total=end
 def clamp(v): return max(0.0,min(1.0,v))
@@ -160,7 +160,7 @@ if __name__=="__main__":
     with wave.open(sfx,"wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes(b"".join(struct.pack("<h",int(max(-1,min(1,v))*32767)) for v in samples))
-    voice=os.path.join(BASE,"voice-v2.mp3")
+    voice=os.path.join(BASE,"voice-v2-deep.mp3")
     filt=f"[1:a]volume=0.94,apad[v];[2:a]volume=0.9[s];[v][s]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.3f}[a]"
     cmd=["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",voice,"-i",sfx,
          "-filter_complex",filt,"-map","0:v","-map","[a]","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
